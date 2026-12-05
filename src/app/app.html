@@ -1,0 +1,35 @@
+<header>
+  <h1>
+    <a class="marca" routerLink="/reportes" aria-label="AguaFix, ir a reportes">
+      AguaFix
+    </a>
+  </h1>
+
+  <nav aria-label="Navegaci�n principal">
+    <ul>
+      <li><a routerLink="/reportes">Ver reportes</a></li>
+      <li><a routerLink="/reportar-fuga">Reportar fuga</a></li>
+
+      @if (auth.userId() === null) {
+        <li><a routerLink="/login">Iniciar sesi�n</a></li>
+        <li><a routerLink="/registro">Crear cuenta</a></li>
+      } @else {
+        @if (auth.esMunicipal()) {
+          <li><a routerLink="/usuarios">Usuarios</a></li>
+        }
+        <li>
+          <button type="button" (click)="cerrarSesion()" [disabled]="cerrandoSesion()">
+            Cerrar sesi�n
+          </button>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main>
+  @if (errorSesion()) {
+    <p role="alert">{{ errorSesion() }}</p>
+  }
+  <router-outlet></router-outlet>
+</main>

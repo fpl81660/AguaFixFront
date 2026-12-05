@@ -1,0 +1,56 @@
+<h2>Reportes de fugas</h2>
+
+@if (cargando()) {
+  <p role="status">Cargando reportes.</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+  <button type="button" (click)="cargar()">Reintentar</button>
+} @else {
+<div class="lista-reportes">
+  @for (reporte of reportes(); track reporte.id) {
+    <article class="reporte">
+      <div class="reporte-texto">
+        <div class="reporte-meta">
+          <span>Reporte #{{ reporte.id }}</span>
+          <time [attr.datetime]="reporte.createdAt">
+            {{ reporte.createdAt | date:'dd/MM/yyyy � HH:mm' }}
+          </time>
+        </div>
+
+        <h3>{{ reporte.address }}</h3>
+        <p class="reporte-descripcion">{{ reporte.description }}</p>
+
+        <p class="severidad" [attr.data-nivel]="reporte.severity">
+          Severidad {{ severidades[reporte.severity] ?? reporte.severity }}
+        </p>
+      </div>
+
+      @if (reporte.photoUrl || reporte.repairPhotoUrl) {
+        <div class="reporte-fotos">
+          @if (reporte.photoUrl) {
+            <figure>
+              <img [src]="reporte.photoUrl"
+                   [alt]="'Fuga reportada en ' + reporte.address"
+                   loading="lazy">
+              @if (reporte.repairPhotoUrl) {
+                <figcaption>Fuga reportada</figcaption>
+              }
+            </figure>
+          }
+
+          @if (reporte.repairPhotoUrl) {
+            <figure>
+              <img [src]="reporte.repairPhotoUrl"
+                   [alt]="'Reparaci�n en ' + reporte.address"
+                   loading="lazy">
+              <figcaption>Reparaci�n</figcaption>
+            </figure>
+          }
+        </div>
+      }
+    </article>
+  } @empty {
+    <p class="lista-vacia">A�n no hay reportes de fugas registrados.</p>
+  }
+</div>
+}

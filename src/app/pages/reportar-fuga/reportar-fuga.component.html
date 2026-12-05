@@ -1,0 +1,52 @@
+<h2>Reportar una fuga de agua</h2>
+
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+  <p>
+    <label for="address">Direcci�n o referencia</label><br>
+    <input id="address" type="text" formControlName="address"
+           placeholder="Ej. Calle Hidalgo, frente al parque" required>
+  </p>
+
+  <p>
+    <label for="description">Descripci�n de la fuga</label><br>
+    <textarea id="description" rows="4" formControlName="description"
+              placeholder="�D�nde sale el agua y qu� observaste?" required></textarea>
+  </p>
+
+  <p>
+    <label for="severity">Severidad</label><br>
+    <select id="severity" formControlName="severity" required>
+      <option value="">Selecciona una opci�n</option>
+      <option value="baja">Baja</option>
+      <option value="media">Media</option>
+      <option value="alta">Alta</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="reporterPhone">Tel�fono de contacto</label><br>
+    <input id="reporterPhone" type="tel" autocomplete="tel"
+           formControlName="reporterPhone" maxlength="20" required>
+  </p>
+
+  <p>
+    <label for="photo">Foto de la fuga</label><br>
+    <input #fotoInput id="photo" name="photo" type="file" accept="image/jpeg,image/png"
+           (change)="seleccionarFoto(fotoInput)" required>
+  </p>
+
+  @if (vistaPrevia()) {
+    <figure>
+      <img [src]="vistaPrevia()" alt="Vista previa de la foto seleccionada" width="240">
+      <figcaption>Foto seleccionada para el reporte</figcaption>
+    </figure>
+  }
+
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="guardando()">
+    {{ guardando() ? 'Enviando reporte.' : 'Enviar reporte' }}
+  </button>
+</form>
