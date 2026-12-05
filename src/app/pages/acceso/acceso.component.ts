@@ -36,8 +36,8 @@ export class AccesoComponent {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       this.error.set(this.esRegistro
-        ? 'Revisa tus datos. La contrase�a debe tener al menos seis caracteres.'
-        : 'Revisa el correo y la contrase�a.');
+        ? 'Revisa tus datos. La contraseña debe tener al menos seis caracteres.'
+        : 'Revisa el correo y la contraseña.');
       return;
     }
 

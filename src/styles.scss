@@ -76,7 +76,7 @@ nav :is(a, button):hover {
   text-underline-offset: 0.3em;
 }
 
-/* T�tulos de las cuatro pantallas */
+/* Títulos de las cuatro pantallas */
 main {
   width: min(var(--ancho), 90%);
   margin: clamp(2.5rem, 6vw, 5rem) auto 5rem;
@@ -89,7 +89,7 @@ main h2 {
   text-wrap: balance;
 }
 
-/* Cada reporte ocupa un rengl�n. La direcci�n encabeza la lectura. */
+/* Cada reporte ocupa un renglón. La dirección encabeza la lectura. */
 .lista-reportes { border-top: 1px solid var(--tinta); }
 
 .reporte {

@@ -10,7 +10,7 @@ export const routes: Routes = [
   { path: 'reportes', component: ListaReportesComponent, canActivate: [sesionGuard], title: 'Reportes | AguaFix' },
   { path: 'reportar-fuga', component: ReportarFugaComponent, canActivate: [sesionGuard], title: 'Reportar fuga | AguaFix', },
   { path: 'registro', component: AccesoComponent, data: { registro: true }, title: 'Registro | AguaFix' },
-  { path: 'login', component: AccesoComponent, data: { registro: false }, title: 'Iniciar sesi�n | AguaFix' },
+  { path: 'login', component: AccesoComponent, data: { registro: false }, title: 'Iniciar sesión | AguaFix' },
   { path: 'usuarios', component: UsuariosComponent, canActivate: [sesionGuard, municipalGuard], title: 'Usuarios | AguaFix' },
   { path: '**', redirectTo: 'reportes' },
 ];

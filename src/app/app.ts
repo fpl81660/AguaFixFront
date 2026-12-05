@@ -21,7 +21,7 @@ export class App {
     this.errorSesion.set('');
     this.auth.cerrarSesion().pipe(finalize(() => this.cerrandoSesion.set(false))).subscribe({
       next: () => { void this.router.navigate(['/login']); },
-      error: () => this.errorSesion.set('No se pudo cerrar la sesi�n. Int�ntalo de nuevo.'),
+      error: () => this.errorSesion.set('No se pudo cerrar la sesión. Inténtalo de nuevo.'),
     });
   }
 }

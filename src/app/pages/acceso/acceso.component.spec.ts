@@ -24,7 +24,7 @@ describe('AccesoComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('inicia sesi�n y obtiene los permisos desde la API', () => {
+  it('inicia sesión y obtiene los permisos desde la API', () => {
     const auth = TestBed.inject(AuthService);
     const http = TestBed.inject(HttpTestingController);
     auth.iniciarSesion({ email: 'usuario@example.test', password: 'prueba123' }).subscribe();

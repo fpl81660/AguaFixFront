@@ -24,7 +24,7 @@ describe('ReportarFugaComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('adjunta la foto al reporte que se env�a a la API', () => {
+  it('adjunta la foto al reporte que se envía a la API', () => {
     const http = TestBed.inject(HttpTestingController);
     const photo = new File(['foto'], 'fuga.png', { type: 'image/png' });
     TestBed.inject(ReportsService).crear({

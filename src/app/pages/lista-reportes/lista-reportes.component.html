@@ -1,7 +1,7 @@
 <h2>Reportes de fugas</h2>
 
 @if (cargando()) {
-  <p role="status">Cargando reportes.</p>
+  <p role="status">Cargando reportes…</p>
 } @else if (error()) {
   <p role="alert">{{ error() }}</p>
   <button type="button" (click)="cargar()">Reintentar</button>
@@ -13,7 +13,7 @@
         <div class="reporte-meta">
           <span>Reporte #{{ reporte.id }}</span>
           <time [attr.datetime]="reporte.createdAt">
-            {{ reporte.createdAt | date:'dd/MM/yyyy � HH:mm' }}
+            {{ reporte.createdAt | date:'dd/MM/yyyy · HH:mm' }}
           </time>
         </div>
 
@@ -41,16 +41,16 @@
           @if (reporte.repairPhotoUrl) {
             <figure>
               <img [src]="reporte.repairPhotoUrl"
-                   [alt]="'Reparaci�n en ' + reporte.address"
+                   [alt]="'Reparación en ' + reporte.address"
                    loading="lazy">
-              <figcaption>Reparaci�n</figcaption>
+              <figcaption>Reparación</figcaption>
             </figure>
           }
         </div>
       }
     </article>
   } @empty {
-    <p class="lista-vacia">A�n no hay reportes de fugas registrados.</p>
+    <p class="lista-vacia">Aún no hay reportes de fugas registrados.</p>
   }
 </div>
 }

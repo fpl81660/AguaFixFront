@@ -9,7 +9,7 @@ import { AuthService, type UsuarioMunicipal } from '../../services/auth.service'
   template: `
     <h2>Usuarios registrados</h2>
     @if (cargando()) {
-      <p role="status">Cargando usuarios.</p>
+      <p role="status">Cargando usuarios…</p>
     } @else if (error()) {
       <p role="alert">{{ error() }}</p>
       <button type="button" (click)="cargar()">Reintentar</button>
@@ -18,7 +18,7 @@ import { AuthService, type UsuarioMunicipal } from '../../services/auth.service'
         @for (usuario of usuarios(); track usuario.id) {
           <li>{{ usuario.name }}</li>
         } @empty {
-          <li>A�n no hay usuarios registrados.</li>
+          <li>Aún no hay usuarios registrados.</li>
         }
       </ul>
     }

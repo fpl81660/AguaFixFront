@@ -76,7 +76,7 @@ export class ReportarFugaComponent implements OnDestroy {
           void this.router.navigate(['/login'], { queryParams: { motivo: 'reportar' } });
           return;
         }
-        this.error.set(mensajeDeApi(error, 'No se pudo enviar el reporte. Int�ntalo de nuevo.'));
+        this.error.set(mensajeDeApi(error, 'No se pudo enviar el reporte. Inténtalo de nuevo.'));
       },
     });
   }

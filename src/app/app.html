@@ -5,13 +5,13 @@
     </a>
   </h1>
 
-  <nav aria-label="Navegaci�n principal">
+  <nav aria-label="Navegación principal">
     <ul>
       <li><a routerLink="/reportes">Ver reportes</a></li>
       <li><a routerLink="/reportar-fuga">Reportar fuga</a></li>
 
       @if (auth.userId() === null) {
-        <li><a routerLink="/login">Iniciar sesi�n</a></li>
+        <li><a routerLink="/login">Iniciar sesión</a></li>
         <li><a routerLink="/registro">Crear cuenta</a></li>
       } @else {
         @if (auth.esMunicipal()) {
@@ -19,7 +19,7 @@
         }
         <li>
           <button type="button" (click)="cerrarSesion()" [disabled]="cerrandoSesion()">
-            Cerrar sesi�n
+            Cerrar sesión
           </button>
         </li>
       }
